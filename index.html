@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>연희 ♥ 태희 결혼 축하</title>
+<title>결혼을 진심으로 축하합니다 ♥</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ body{margin:0;color:var(--ink);font:16px/1.55 "Gowun Dodum",sans-serif;overflow-
 .row3{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
 .hint{color:var(--soft);font-size:15px;margin:0 0 12px}
 .score{font:24px "Do Hyeon";color:#c23a4a;letter-spacing:4px;text-align:center;margin:0 0 6px}
-.result{font:20px "Do Hyeon";text-align:center;min-height:1.4em;margin:0 0 12px}
+.result{font:20px "Do Hyeon";text-align:center;min-height:1.4em;margin:0 0 12px;word-break:keep-all}
 .result.ok{color:#2e7d4f}.result.no{color:#c23a4a}
 .piano{position:relative;height:190px;display:flex;border:4px solid var(--ink);background:var(--ink);gap:3px;margin-bottom:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .wk{all:unset;cursor:pointer;flex:1;background:#fffdf6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:18px "Do Hyeon";color:#8a8094}
@@ -138,7 +138,7 @@ const CONFIG = {
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("#title").textContent = `${CONFIG.a} ♥ ${CONFIG.b} 결혼 축하`;
+$("#title").textContent = "결혼을 진심으로 축하합니다 ♥";
 if (CONFIG.date) { $("#sub").textContent = CONFIG.date; $("#sub").hidden = false; }
 
 /* ---------- pixel sprites ---------- */
@@ -331,7 +331,7 @@ function pianoGame(t) {
       flashKey(b, "good"); wait = true;
       if (hits < 3) hits++;
       sc();
-      if (hits >= 3) { award("piano"); setRes(`정답, ${WHITE[ans][0]}! 절대음감 인정! 이제 피아노에서 음악이 흘러요 ♪`, "ok"); $("#askRow").hidden = true; $("#endRow").hidden = false; startMusic(); }
+      if (hits >= 3) { award("piano"); setRes(`정답, ${WHITE[ans][0]}! 덕분에 축하 음악이 흘러나옵니다 ♪`, "ok"); $("#askRow").hidden = true; $("#endRow").hidden = false; startMusic(); }
       else setRes(`정답! ${WHITE[ans][0]}였어요.`, "ok");
       ans = -1; $("#ask").textContent = "다음 문제 듣기";
       setTimeout(() => { wait = false; }, 600);
@@ -477,7 +477,7 @@ function clawGame(t) {
       open = Math.min(1, open + dt * 3); held.y += 60 * dt;
       if (held.y > 72) {
         const k = held.kind; dolls = dolls.filter(d => d !== held); held = null;
-        if (k === 0) { won = true; award("claw"); setRes("헬로키티 뽑기 성공! 첫 화면에 꽃가루가 내려요!", "ok"); sceneConfetti(); }
+        if (k === 0) { won = true; award("claw"); setRes("헬로키티 뽑기 성공! 두 사람의 결혼을 축하하기 위해 꽃가루가 날립니다", "ok"); sceneConfetti(); }
         else setRes(k === 1 ? "곰돌이가 나왔어요! 키티는 아직 안에 있어요." : "토끼가 나왔어요! 키티는 아직 안에 있어요.", "no");
         st = "reset"; timer = .8;
       }
