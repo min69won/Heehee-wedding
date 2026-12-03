@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연희 ♥ 태희 결혼 축하</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and playful
+   IDEA a small pixel chapel where guests finish three activities to open a letter
+   PICTURE pixel chapel: stained glass, flower arch, aisle, the couple at the altar
+   COLOUR violet-plum header, ivory stone, gold accents, stained-glass jewel tones
+   TYPE Do Hyeon + Gowun Dodum
+   LAYOUT one centred phone-width cabinet; on a laptop the same cabinet on a stone ground */
+:root{color-scheme:light;--ground:#f3ece0;--bar:#fbf7ef;--gold:#e0b04a;--card:#fffaf0;--cardEdge:#b49a6a;--ink:#2a2035;--soft:#6c6276;--navy:#23203a;--cream:#f6f0e2}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--ground)}
+body{margin:0;color:var(--ink);font:16px/1.55 "Gowun Dodum",sans-serif;overflow-x:clip;background:repeating-linear-gradient(90deg,#f3ece0 0 46px,#ede4d5 46px 48px)}
+.cab{max-width:560px;margin:0 auto;background:var(--bar);min-height:100svh;box-shadow:0 0 0 3px #e2d5bf}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.hd h1{font:400 clamp(22px,5.4vw,30px)/1.05 "Do Hyeon",sans-serif;color:var(--ink);margin:0}
+.hd small{display:block;font:14px "Gowun Dodum";color:var(--soft);margin-top:4px}
+.stamps{display:flex;gap:6px;flex:none}
+.stamps i{width:30px;height:30px;border:3px solid var(--gold);display:grid;place-items:center;font:normal 15px "Do Hyeon";color:#fff}
+.stamps i.on{background:var(--gold)}
+.scene{position:relative;height:clamp(230px,62vw,320px);border-block:6px solid #c9b48a;overflow:hidden;background:#d7d8d0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.banner{z-index:2;position:absolute;left:0;top:12px;background:rgba(35,28,58,.88);color:var(--gold);font:17px/1 "Do Hyeon";padding:10px 14px 10px 16px;max-width:80%}
+.dlg{background:#efe6f5;color:var(--ink);font:20px/1.3 "Do Hyeon";padding:18px max(16px,env(safe-area-inset-left,0px));border-bottom:6px solid #e2d5bf}
+.list{padding:14px max(12px,env(safe-area-inset-left,0px)) 6px;display:grid;gap:12px;background:repeating-linear-gradient(0deg,#f7f0e4 0 10px,#f1e8d9 10px 12px)}
+.task{all:unset;cursor:pointer;display:grid;grid-template-columns:78px 1fr 40px;gap:14px;align-items:center;background:var(--card);border:4px solid var(--cardEdge);padding:10px;box-shadow:0 4px 0 #d9c9ab}
+.task:hover{background:#fbf5e8}.task:focus-visible{outline:3px solid var(--gold)}
+.task:active{transform:translateY(2px);box-shadow:0 2px 0 #d9c9ab}
+.ico{width:78px;height:78px;border:4px solid var(--ink);background:#d9cfe6;display:grid;place-items:center;overflow:hidden}
+.ico svg{width:64px;height:64px}
+.task b{display:block;font:400 22px/1.1 "Do Hyeon";color:var(--ink)}
+.task span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.chk{width:36px;height:36px;border:4px solid var(--ink);background:#fff;display:grid;place-items:center;font:22px "Do Hyeon";color:#c23a4a}
+.letterBtn{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 8px;padding:16px;font:22px "Do Hyeon";border:4px dashed #cdb88e;color:#a58b5c}
+.letterBtn.open{border-style:solid;border-color:var(--gold);background:var(--gold);color:var(--ink);animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 2px rgba(224,176,74,.7)}}
+.wall{padding:22px max(16px,env(safe-area-inset-left,0px)) calc(32px + env(safe-area-inset-bottom,0px));background:#f8e8ec}
+.wall h2{font:400 26px/1.1 "Do Hyeon";color:var(--ink);margin:0 0 4px}
+.wall p.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.note{padding:14px 12px 12px;color:#2a1a10;box-shadow:0 3px 0 rgba(120,70,80,.25);position:relative;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.note::before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:12px;margin-left:-17px;background:rgba(240,230,200,.75)}
+.note:nth-child(3n){transform:rotate(1.5deg)}.note:nth-child(3n+1){transform:rotate(-1.2deg)}
+.note .who{display:block;margin-top:8px;font:16px "Do Hyeon";text-align:right}
+.empty{color:var(--soft);border:3px dashed #e0b6c2;padding:22px;text-align:center}
+.status{color:var(--soft);font-size:14px;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(12,8,24,.72);display:grid;place-items:end center;padding-top:env(safe-area-inset-top,0px)}
+.panel{width:100%;max-width:560px;max-height:100%;overflow:auto;background:var(--card);border:6px solid var(--cardEdge);border-bottom:0;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ph h3{font:400 26px/1.1 "Do Hyeon";margin:0}
+.x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:4px solid var(--ink);font:22px "Do Hyeon";background:#fff}
+.btn{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;text-align:center;padding:14px 18px;font:22px "Do Hyeon";background:var(--navy);color:var(--cream);border:4px solid #11101e;box-shadow:0 4px 0 #11101e;user-select:none;-webkit-user-select:none;touch-action:none}
+.btn:active,.btn.down{transform:translateY(3px);box-shadow:0 1px 0 #11101e}
+.btn:focus-visible{outline:3px solid var(--gold)}
+.btn.lite{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 12px}
+.score{font:24px "Do Hyeon";color:#c23a4a;letter-spacing:4px;text-align:center;margin:0 0 6px}
+.result{font:20px "Do Hyeon";text-align:center;min-height:1.4em;margin:0 0 12px}
+.result.ok{color:#2e7d4f}.result.no{color:#c23a4a}
+.piano{position:relative;height:190px;display:flex;border:4px solid var(--ink);background:var(--ink);gap:3px;margin-bottom:14px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.wk{all:unset;cursor:pointer;flex:1;background:#fffdf6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font:18px "Do Hyeon";color:#8a8094}
+.wk:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.bk{all:unset;cursor:pointer;position:absolute;top:0;height:58%;width:8%;background:#221d2c;z-index:2;border:2px solid var(--ink);border-top:0}
+.wk.hit,.bk.hit{background:#f4d77a}
+.wk.good{background:#9fdbb3}.wk.bad{background:#f2a3a8}
+.snote{font:7px "Do Hyeon",sans-serif;fill:#c23a4a;paint-order:stroke;stroke:#fff;stroke-width:1px;transform-box:fill-box;animation:snote 2.2s ease-out forwards}
+@keyframes snote{to{transform:translate(4px,-26px);opacity:0}}
+.sconf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.musicBtn{all:unset;cursor:pointer;position:absolute;left:6px;bottom:6px;z-index:3;background:rgba(35,28,58,.85);color:var(--gold);font:14px/1 "Do Hyeon";padding:8px 9px;min-height:28px;display:flex;align-items:center}
+.musicBtn:focus-visible{outline:3px solid var(--gold)}
+.claw{border:4px solid var(--ink);background:#f7a8c2;margin-bottom:12px}
+.claw svg{display:block;width:100%;height:auto;max-height:52svh}
+label{display:block;font:18px "Do Hyeon";margin:10px 0 4px}
+input,textarea{width:100%;font:16px "Gowun Dodum";padding:10px 12px;border:3px solid var(--ink);background:#fffdf6;color:var(--ink);border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.colors{display:flex;gap:10px;margin:6px 0 14px}
+.colors button{all:unset;cursor:pointer;width:40px;height:40px;border:3px solid var(--ink)}
+.colors button[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:3px}
+.letter{background:#fffdf6;border:3px solid var(--ink);padding:22px 20px;font-size:17px;line-height:1.8;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.letter .sign{display:block;text-align:right;font:20px "Do Hyeon";margin-top:12px}
+.tw{animation:tw 1.6s steps(2,jump-none) infinite}
+@keyframes tw{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.letterBtn.open,.tw{animation:none}.snote{display:none}}
+@media(max-width:400px){.task{grid-template-columns:64px 1fr 36px;gap:10px}.ico{width:64px;height:64px}.ico svg{width:52px;height:52px}.task b{font-size:19px}.wk{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="cab">
+  <header class="hd">
+    <div><h1 id="title">결혼 축하</h1><small id="sub" hidden></small></div>
+  </header>
+  <div class="scene" id="scene"><button class="musicBtn" id="musicBtn" hidden>♪ 음악 켜기</button><div class="banner">세 가지를 모두 하면 편지가 열립니다</div></div>
+  <div class="dlg" id="dlg">무엇부터 할까요?</div>
+  <div class="list" id="list"></div>
+  <section class="wall">
+    <h2>축하의 벽</h2>
+    <p class="sub">하객들이 남긴 쪽지가 여기 붙어요.</p>
+    <div class="notes" id="notes"></div>
+    <p class="status" id="wallStatus">쪽지를 불러오는 중…</p>
+  </section>
+</div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+
+<script>
+{
+/* ====== 여기만 바꾸면 돼요 ====== */
+const CONFIG = {
+  a: "연희",
+  b: "태희",
+  date: "",            // 예: "2027년 3월 13일 토요일" (비워 두면 안 보여요)
+  // 구글 시트 웹 앱 주소 (설정방법.md 6단계에서 복사한 …/exec 주소를 따옴표 안에 붙여 넣으세요)
+  sheetUrl: "",
+  letterFrom: "",       // 보내는 사람 (비워 두면 서명 줄이 안 보여요)
+  letter: `연희, 태희에게
+
+처음 두 사람을 봤을 때부터 참 잘 어울린다고 생각했는데,
+
+그사이 조용히 마음을 키우고, 또 이렇게 결실을 맺었다니!
+정말 놀랍고 진심으로 축하해요.
+
+두 사람이 하나님 안에서 서로 아끼고 배려하는 행복한 가정을 이루고,
+주님을 중심에 둔 믿음의 가정으로 함께 자라가기를 기도할게요.
+
+"한 사람이면 패하겠거니와 두 사람이면 맞설 수 있나니 세 겹 줄은 쉽게 끊어지지 아니하느니라" — 전도서 4:12
+
+다시 한번 결혼을 진심으로 축하해요! 💐`
+};
+/* =============================== */
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("#title").textContent = `${CONFIG.a} ♥ ${CONFIG.b} 결혼 축하`;
+if (CONFIG.date) { $("#sub").textContent = CONFIG.date; $("#sub").hidden = false; }
+
+/* ---------- pixel sprites ---------- */
+const PAL = {b:"#f7c2b8",m:"#9c3a38",k:"#1a1110",w:"#ffffff",h:"#2b1d14",s:"#f2c9a0",n:"#2d2b3d",r:"#b23a2a",R:"#e0303a",v:"#ffffff",y:"#f1d36b",g:"#6fae6a",p:"#e88a8a",o:"#5a5560",u:"#4a78c8",t:"#b98a5a",T:"#8a6038",q:"#f4b6c6",Q:"#e48aa6",e:"#f7f2e6"};
+const GROOM = ["..hhhhhh..",".hhhhhhhh.",".hhhhhhsh.",".hssssssh.",".ssssssss.",".ssssssss.",".ssssssss.","..ssssss..","....ss....",".nnnwwnnn.","nnnnwrnnnn","nnnnwrnnnn","nnnnwwnnnn","nnnnwwnnnn","ss.nnnn.ss","...nnnn...","...nn.nn..","...nn.nn..","..kkk.kkk."];
+const BRIDE = ["..vvvvvv..","vhhhhhhhhv","vhhhhsshhv","vhsssssshv","vhsssssshv","vhsssssshv","vhsssssshv","vhhsssshhv","vhhhsshhhv","vhwwwwwwhv","vhwwwwwwhv","swwwyywwws",".wwygyyww.",".wwwwwwww.",".wwwwwwww.","wwwwwwwwww","wwwwwwwwww","wwwwwwwwww","wwwwwwwwww"];
+const KITTY = [".oo.....RRR.","owwo...RRRRR","owwwoooRRRR.","owwwwwwwwwwo","owwkwwwwkwwo","oowwwwwwwwoo","owwwwwyywwwo","oowwwwwwwwoo",".owwwwwwwwo.","..oooooooo..","..ouuuuuuo..","..ouuuuuuo..","..owo..owo.."];
+const BEAR = [".TT......TT.","TttT....TttT",".tttttttttt.","tttttttttttt","ttkttttttktt","tttteeeettt.",".tteekkeett.",".ttteeeettt.","..tttttttt..","..tttttttt..","..tttttttt..","..ttt..ttt..","............"];
+const BUNNY = ["..qq....qq..","..qQ....Qq..","..qQ....Qq..","..qq....qq..",".qqqqqqqqqq.","qqkqqqqqqkqq","qqqqqQQqqqqq",".qqqqqqqqqq.","..qqqqqqqq..","..qwwwwwwq..","..qwwwwwwq..","..qqq..qqq..","............"];
+// 웃는 얼굴: 반 칸 크기로 그린 ^^ 눈, 작은 미소, 볼터치 (신랑·신부 공통, 4번째 줄이 눈)
+const FACE = (() => {
+  const r = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const eye = c => r(c - .25, 4.75, .5, .5, "#2a1a14") + r(c + .25, 4.25, .5, .5, "#2a1a14") + r(c + .75, 4.75, .5, .5, "#2a1a14");
+  return eye(2.5) + eye(6.5) + r(2, 5.6, 1, .5, "#f4b0a6") + r(7, 5.6, 1, .5, "#f4b0a6")
+    + r(3.75, 6.3, .5, .5, "#9c3a38") + r(5.75, 6.3, .5, .5, "#9c3a38") + r(4.25, 6.8, 1.5, .5, "#9c3a38");
+})();
+const sprite = (rows, x = 0, y = 0) => rows.map((r, j) => [...r].map((ch, i) => PAL[ch] ? `<rect x="${x+i}" y="${y+j}" width="1.02" height="1.02" fill="${PAL[ch]}"/>` : "").join("")).join("");
+const spriteSvg = rows => `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges">${sprite(rows)}</svg>`;
+
+/* ---------- chapel scene ---------- */
+function drawScene() {
+  const R = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  let s = "";
+  // ceiling: tiles, light panels, speakers
+  s += R(0, 0, 160, 24, "#e9e2d6");
+  for (let x = 0; x < 160; x += 13) s += R(x, 0, .5, 24, "#d8cfc0");
+  for (let y = 5; y < 24; y += 6) s += R(0, y, 160, .5, "#d8cfc0");
+  s += R(8, 6, 36, 3, "#ffffff") + R(8, 9, 36, .8, "#cfc7b8") + R(116, 7, 36, 3, "#ffffff") + R(116, 10, 36, .8, "#cfc7b8") + R(64, 19, 32, 2, "#ffffff");
+  [[36, 14], [124, 15], [96, 4]].forEach(([x, y]) => s += R(x, y, 4, 1.5, "#c9c0b0") + R(x + 1, y + .3, 2, .8, "#b0a796"));
+  // curtain wall with folds
+  s += R(0, 24, 160, 52, "#d7d8d0") + R(0, 24, 160, 1.2, "#a9a497");
+  for (let x = 0; x < 160; x += 4) { s += R(x, 25, 1.4, 51, "#e7e8e1") + R(x + 2.6, 25, 1, 51, "#c2c3ba"); }
+  // floor: carpet + wooden stage edge
+  s += R(0, 76, 160, 14, "#7d4442") + R(0, 76, 160, 1, "#5e3130");
+  for (let x = 0; x < 160; x += 9) s += R(x + rnd() * 4, 79 + rnd() * 9, 2, .6, "#8c5250");
+  // piano (left)
+  s += R(0, 52, 22, 3, "#1c1a1e") + R(0, 55, 22, 2, "#2c2a30") + R(0, 57, 20, 33, "#d59a4c") + R(3, 60, 14, 24, "#e8b56a");
+  for (let x = 5; x < 16; x += 3) s += R(x, 61, .6, 22, "#c98d42");
+  s += R(4, 74, 4, 1.5, "#c07d34") + R(20, 57, 2, 33, "#b97a34");
+  s += R(22, 54, 7, 36, "#6e4a2e") + R(23.5, 57, 4, 4, "#e2c25a") + R(24.5, 62, 2, 3, "#3d3a46");
+  // left plant + flower pot pedestal
+  const bush = (cx, top, bottom, w) => { for (let y = top; y < bottom; y += 2.2) { const ww = w * (0.55 + 0.45 * Math.sin(Math.PI * (y - top) / (bottom - top))); for (let i = 0; i < 3; i++) s += R(cx - ww / 2 + rnd() * ww * .7, y + rnd(), 3 + rnd() * 2, 2, i % 2 ? "#2f6a3a" : "#3f7e46"); } };
+  s += R(36.5, 50, .8, 28, "#6b4a2a"); bush(37, 36, 62, 14);
+  s += R(33, 80, 9, 7, "#f4f1ea") + R(33, 80, 9, 1, "#d9c4cc");
+  bush(37, 70, 81, 9); [[34, 73], [39, 75], [36, 77]].forEach(([x, y]) => s += R(x, y, 1.6, 1.6, "#d8434f"));
+  s += R(41, 64, 13, 26, "#c98a3e") + R(41, 64, 13, 26, "#c98a3e") + R(51, 64, 3, 26, "#a86c2c") + R(40, 62, 15, 6, "#fbf9f4") + R(40, 67, 15, 1, "#e2ddd2");
+  s += R(44, 54, 7, 8, "#ffffff") + R(44, 57, 7, .8, "#9a6a8a"); bush(47.5, 45, 55, 9);
+  [[44, 47], [49, 46], [46, 50], [50, 51]].forEach(([x, y]) => s += R(x, y, 1.6, 1.6, "#e05a5a"));
+  // tall chairs behind pulpit
+  const chair = x => R(x, 36, 13, 42, "#cf9244") + R(x + 10.5, 36, 2.5, 42, "#ad7030") + R(x + 5, 37, 2.4, 30, "#1f1c20") + R(x - 2, 64, 17, 3, "#f1ece2") + R(x - 2, 67, 17, 11, "#c48638") + R(x - 2, 67, 2, 11, "#a86c2c");
+  s += chair(53) + chair(96);
+  // right pedestal + plant
+  s += R(106, 64, 14, 26, "#c98a3e") + R(117, 64, 3, 26, "#a86c2c") + R(105, 62, 16, 6, "#fbf9f4") + R(105, 67, 16, 1, "#e2ddd2");
+  s += R(126, 79, 8, 9, "#f4f1ea") + R(126, 79, 8, 1, "#d8d4cc") + R(129.5, 52, .8, 27, "#8a7a5a"); bush(130, 38, 62, 15);
+  // christmas tree (right)
+  for (let i = 0; i < 9; i++) { const y = 24 + i * 6, w = 6 + i * 2.6; s += `<polygon points="${147},${y} ${147 - w / 2},${y + 9} ${147 + w / 2},${y + 9}" fill="${i % 2 ? "#3b5a44" : "#4a6e52"}"/>`; }
+  s += R(146, 20, 2, 5, "#3b5a44") + R(141, 81, 12, 9, "#b48a3c") + R(141, 81, 12, 1.2, "#d6b25a") + R(141, 84, 12, .6, "#8f6a28");
+  // tree decorations: light strings, ornaments, star
+  {
+    const tc = 147, lc = ["#ffe27a", "#fff3c4", "#ffb3c7", "#bfe0ff"], oc = ["#d8434f", "#e0b04a", "#6aa0e0", "#f4f1ea", "#c25bd0"];
+    let n = 0;
+    for (let i = 1; i < 9; i++) {
+      const y = 24 + i * 6, hw = (6 + i * 2.6) / 2;
+      const lhw = hw * 5.5 / 9 - .6;
+      for (let x = -lhw; x <= lhw + .01; x += 2.6) {
+        const ly = y + 5.5 + .8 * (1 - (x / (lhw || 1)) ** 2);
+        s += `<rect class="tw" style="animation-delay:${(n % 4) * .4}s" x="${(tc + x - .6).toFixed(2)}" y="${ly.toFixed(2)}" width="1.2" height="1.2" fill="${lc[n % 4]}"/>`; n++;
+      }
+      if (i % 2 === 0 || i > 5) {
+        const ohw = hw * 7.5 / 9 - 1.6, k = i > 5 ? 3 : 2;
+        for (let j = 0; j < k; j++) {
+          const x = tc - ohw + (2 * ohw) * (j + .5) / k + (i % 3 - 1) * .6, c = oc[(i + j * 2) % oc.length];
+          s += R(x - 1.2, y + 6.8, 2.4, 2.4, c) + R(x - .8, y + 7.2, .7, .7, "rgba(255,255,255,.8)") + R(x - .3, y + 6.2, .6, .6, "#c9a24a");
+        }
+      }
+    }
+    s += `<polygon points="147,15.5 148,18.3 151,18.4 148.6,20.2 149.5,23 147,21.3 144.5,23 145.4,20.2 143,18.4 146,18.3" fill="#f3c63f" stroke="#c98f1e" stroke-width=".3"/>`;
+  }
+  // pulpit
+  s += R(64, 38, 32, 3, "#dc9d50") + R(65, 41, 30, 1, "#a86c2c") + R(66, 42, 28, 48, "#cf9244") + R(66, 42, 2, 48, "#b87a34") + R(92, 42, 2, 48, "#b87a34");
+  s += R(70, 44, 20, 22, "#c48638") + R(71, 45, 18, 20, "#d59a4c") + R(79, 46, 2, 17, "#a86c2c") + R(75, 50, 10, 2, "#a86c2c");
+  // couple in front of the pulpit
+  s += `<g transform="translate(58 48.2) scale(2.2)">${sprite(GROOM)}${FACE}</g><g transform="translate(79 48.2) scale(2.2)">${sprite(BRIDE)}${FACE}</g>`;
+  s += `<g fill="#e0303a" transform="translate(106 44) scale(1.5)"><rect x="1" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="0" y="1" width="5" height="1"/><rect x="1" y="2" width="3" height="1"/><rect x="2" y="3" width="1" height="1"/></g>`;
+  $("#scene").insertAdjacentHTML("afterbegin", `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`);
+}
+
+/* ---------- stamps ---------- */
+let done = {};
+try { done = JSON.parse(localStorage.getItem("wed-stamps-v2") || "{}") || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem("wed-stamps-v2", JSON.stringify(done)); } catch (e) {} };
+const ICONS = {
+  piano: `<svg viewBox="0 0 14 12" shape-rendering="crispEdges">${sprite(["..............",".kkkkkkkkkkkk.",".kekkekekkekk.",".kekkekekkekk.",".kekkekekkekk.",".keekeeekeeke.",".keekeeekeeke.",".keekeeekeeke.",".keekeeekeeke.",".kkkkkkkkkkkk.","..............",".............."])}</svg>`,
+  pencil: `<svg viewBox="0 0 12 12" shape-rendering="crispEdges">${sprite(["............","........kk..",".......kyyk.","......kyyk..",".....kyyk...","....kyyk....","...kyyk.....","..kyyk......","..kpk.......","..kk........","............"])}</svg>`
+};
+const TASKS = [
+  {id: "piano", title: "절대음감 테스트", desc: "연희와 함께 피아노 소리를 듣고 음을 맞혀봐요", icon: ICONS.piano, run: pianoGame},
+  {id: "claw", title: "키티 인형 뽑기", desc: "태희를 위한 헬로키티 인형을 뽑아주세요", icon: spriteSvg(KITTY), bg: "#f7a8c2", run: clawGame},
+  {id: "note", title: "축하 메시지 남기기", desc: "벽에 쪽지를 붙이고 갑니다.", icon: ICONS.pencil, bg: "#e9dc8f", run: noteGame}
+];
+const N = TASKS.length;
+const count = () => TASKS.filter(t => done[t.id]).length;
+
+function renderHome() {
+  const n = count();
+  $("#dlg").textContent = n === 0 ? "무엇부터 할까요?" : n < N ? `${n}개 완료! ${N-n}개만 더 해요.` : "모두 완료했어요! 편지를 열어 보세요.";
+  $("#list").innerHTML = TASKS.map((t, i) => `<button class="task" data-i="${i}"><div class="ico" style="${t.bg ? "background:" + t.bg : ""}">${t.icon}</div><div><b>${i+1}. ${esc(t.title)}</b><span>${esc(t.desc)}</span></div><div class="chk">${done[t.id] ? "✔" : ""}</div></button>`).join("") +
+    `<button class="letterBtn ${n === N ? "open" : ""}" id="letterBtn">${n === N ? "✉ 편지 열기" : `✉ 편지 (${n}/${N})`}</button>`;
+  document.querySelectorAll(".task").forEach(b => b.onclick = () => TASKS[b.dataset.i].run(TASKS[b.dataset.i]));
+  $("#letterBtn").onclick = () => n === N ? openLetter() : ($("#dlg").textContent = `아직 ${N-n}개가 남았어요!`);
+}
+
+/* ---------- sheet ---------- */
+let cleanup = null;
+function openSheet(title, html) {
+  if (cleanup) { cleanup(); cleanup = null; }
+  $("#panel").innerHTML = `<div class="ph"><h3>${esc(title)}</h3><button class="x" id="closeX" aria-label="닫기">✕</button></div>${html}`;
+  $("#sheet").hidden = false;
+  $("#closeX").onclick = closeSheet;
+}
+function closeSheet() { if (cleanup) { cleanup(); cleanup = null; } $("#sheet").hidden = true; renderHome(); renderMusicBtn(); if (bgmOn && bgm && bgm.paused) bgm.play().catch(() => {}); }
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeSheet(); });
+const award = id => { done[id] = true; save(); };
+const setRes = (txt, cls = "") => { const r = $("#res"); r.textContent = txt; r.className = "result " + cls; };
+
+/* ---------- 1. absolute pitch ---------- */
+/* 소리는 미리 만든 WAV를 <audio>로 재생해요 (아이폰 무음 스위치에서도 들리도록). 실패하면 Web Audio로 대신 재생. */
+const wavCache = {};
+function makeWav(freq) {
+  const sr = 22050, dur = 1.4, n = Math.floor(sr * dur), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 2, true);
+  const H = [[1, 1, 2.6], [2, .5, 3.6], [3, .22, 4.6], [4, .1, 5.6]];
+  for (let i = 0; i < n; i++) {
+    const t = i / sr, att = Math.min(1, t / .004);
+    let s = 0; for (const [m, a, d] of H) s += a * Math.exp(-t * d) * Math.sin(2 * Math.PI * freq * m * t);
+    v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s * .5 * att)) * 32767, true);
+  }
+  return URL.createObjectURL(new Blob([buf], {type: "audio/wav"}));
+}
+function tone(freq) {
+  try {
+    const url = wavCache[freq] || (wavCache[freq] = makeWav(freq));
+    const a = new Audio(url); a.volume = 1;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => webTone(freq));
+  } catch (e) { webTone(freq); }
+}
+let actx = null;
+function webTone(freq) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime, out = actx.createGain();
+    out.gain.setValueAtTime(0.0001, t0); out.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01); out.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.6);
+    out.connect(actx.destination);
+    [[1, "triangle", 1], [2, "sine", .35], [3, "sine", .12]].forEach(([m, type, g]) => {
+      const o = actx.createOscillator(), gg = actx.createGain(); o.type = type; o.frequency.value = freq * m; gg.gain.value = g;
+      o.connect(gg); gg.connect(out); o.start(t0); o.stop(t0 + 1.7);
+    });
+  } catch (e) {}
+}
+const WHITE = [["도",261.63],["레",293.66],["미",329.63],["파",349.23],["솔",392.00],["라",440.00],["시",493.88],["도",523.25]];
+const BLACK = [[0,277.18],[1,311.13],[3,369.99],[4,415.30],[5,466.16]];
+function pianoGame(t) {
+  openSheet(t.title, `<p class="hint">'문제 듣기'를 누르면 음이 하나 울려요. 같은 음의 흰 건반을 눌러 맞혀 보세요. 3문제를 맞히면 축하 음악이 흘러나와요! (볼륨을 올려 주세요)</p>
+  <div class="score" id="sc"></div><p class="result" id="res"></p>
+  <div class="piano" id="piano">${WHITE.map((k, i) => `<button class="wk" data-w="${i}" aria-label="${k[0]}${i === 7 ? " (높은 도)" : ""}">${k[0]}</button>`).join("")}${BLACK.map(([after, f]) => `<button class="bk" data-f="${f}" style="left:calc(${(after + 1) * 12.5}% - 4%)" aria-label="검은 건반" tabindex="-1"></button>`).join("")}</div>
+  <div class="row" id="askRow"><button class="btn" id="ask">문제 듣기</button><button class="btn lite" id="ref">힌트: '도' 듣기</button></div>
+  <div class="row" id="endRow" hidden><button class="btn" id="replay">첫 화면으로 ♪</button><button class="btn lite" id="again">다시 하기</button></div>`);
+  let hits = 0, ans = -1, wait = false;
+  const sc = () => $("#sc").textContent = "♪".repeat(hits) + "·".repeat(3 - hits);
+  const next = () => { let n; do n = Math.floor(Math.random() * 7); while (n === ans); ans = n; tone(WHITE[ans][1]); setRes("어떤 음일까요?"); $("#ask").textContent = "다시 듣기"; };
+  sc();
+  if (done.piano) setRes("이미 성공했어요. 다시 도전해도 돼요!", "ok");
+  $("#replay").onclick = closeSheet;
+  if (bgm) bgm.pause();
+  $("#again").onclick = () => { if (bgm) bgm.pause(); hits = 0; ans = -1; sc(); setRes("처음부터 다시! '문제 듣기'를 눌러요."); $("#ask").textContent = "문제 듣기"; $("#endRow").hidden = true; $("#askRow").hidden = false; };
+  const flashKey = (el, cls) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 380); };
+  $("#ask").onclick = () => { if (wait) return; ans < 0 ? next() : tone(WHITE[ans][1]); };
+  $("#ref").onclick = () => tone(WHITE[0][1]);
+  document.querySelectorAll(".bk").forEach(b => b.onpointerdown = () => { tone(+b.dataset.f); flashKey(b, "hit"); });
+  document.querySelectorAll(".wk").forEach(b => b.onclick = () => {
+    const i = +b.dataset.w; tone(WHITE[i][1]);
+    if (ans < 0 || wait) { flashKey(b, "hit"); return; }
+    if (i === ans) {
+      flashKey(b, "good"); wait = true;
+      if (hits < 3) hits++;
+      sc();
+      if (hits >= 3) { award("piano"); setRes(`정답, ${WHITE[ans][0]}! 절대음감 인정! 이제 피아노에서 음악이 흘러요 ♪`, "ok"); $("#askRow").hidden = true; $("#endRow").hidden = false; startMusic(); }
+      else setRes(`정답! ${WHITE[ans][0]}였어요.`, "ok");
+      ans = -1; $("#ask").textContent = "다음 문제 듣기";
+      setTimeout(() => { wait = false; }, 600);
+    } else { flashKey(b, "bad"); setRes(`${WHITE[i][0]}는 아니에요. 다시 들어 보세요!`, "no"); }
+  });
+}
+
+/* 축하 음악: 바그너 「Brautchor」(신부 입장곡) 멜로디 24마디 + 간단한 반주. 한 파일로 만들어 첫 화면 피아노에서 반복 재생 */
+const MARCH = (() => {
+  const f = m => 440 * 2 ** ((m - 69) / 12), BEAT = 60 / 84;
+  const N = {F4: 65, G4: 67, A4: 69, Bb4: 70, C5: 72, D5: 74, Eb5: 75, F5: 77, Bb5: 82};
+  // 마디별 멜로디 [박, 음] (2/4박자, 4분음표 = 1박)
+  const mel = [
+    [[0,"F5"],[1,"F5"],[1.75,"F5"]], [[0,"F5"],[1,"F5"]], [[0,"F5"]], [[0,"F5"]],
+    [[0,"F4"],[1,"Bb4"],[1.75,"Bb4"]], [[0,"Bb4"]], [[0,"F4"],[1,"C5"],[1.75,"A4"]], [[0,"Bb4"]],
+    [[0,"F4"],[1,"Bb4"],[1.75,"Eb5"]], [[0,"Eb5"],[1,"D5"],[1.75,"C5"]], [[0,"Bb4"],[1,"A4"],[1.75,"Bb4"]], [[0,"C5"]],
+    [[0,"F4"],[1,"Bb4"],[1.75,"Bb4"]], [[0,"Bb4"]], [[0,"F4"],[1,"C5"],[1.75,"A4"]], [[0,"Bb4"]],
+    [[0,"F4"],[1,"Bb4"],[1.75,"D5"]], [[0,"F5"],[1,"D5"],[1.75,"Bb4"]], [[0,"G4"],[1,"C5"],[1.75,"D5"]], [[0,"Bb4"],[.5,"Bb5"],[1,"Bb4"],[1.5,"Bb5"]],
+    [[0,"Eb5"],[1,"D5"],[1.5,"C5"]], [[0,"G4"],[1,"G4"]], [[0,"A4"],[1,"Bb4"],[1.75,"C5"]], [[0,"C5"],[.5,"F5"],[1,"F4"],[1.5,"F5"]]
+  ];
+  // 마디별 반주 화음 (없으면 쉼)
+  const Bb = [46, 53, 58, 62], Eb = [51, 55, 58], F = [41, 53, 57, 60], Cm = [48, 55, 60, 63];
+  const acc = [null, null, null, null, Bb, Bb, F, Bb, Bb, Eb, F, F, Bb, Bb, F, Bb, Bb, Bb, Cm, Bb, Eb, Cm, F, F];
+  const ev = [];
+  mel.forEach((bar, i) => {
+    const t0 = .2 + i * 2 * BEAT;
+    bar.forEach(([b, n]) => { ev.push([t0 + b * BEAT, f(N[n])]); if (i < 4) ev.push([t0 + b * BEAT, f(N[n] - 12)]); });
+    if (acc[i]) { acc[i].forEach(m => ev.push([t0, f(m)])); acc[i].slice(1).forEach(m => ev.push([t0 + BEAT, f(m)])); }
+  });
+  return {ev, dur: .2 + mel.length * 2 * BEAT + .6};
+})();
+function marchUrl() {
+  const sr = 22050, n = Math.floor(sr * MARCH.dur), buf = new Float32Array(n);
+  const H = [[1, 1, 2.6], [2, .5, 3.6], [3, .22, 4.6], [4, .1, 5.6]];
+  for (const [at, freq] of MARCH.ev) {
+    const s0 = Math.floor(at * sr), len = Math.min(n - s0, Math.floor(sr * 1.6));
+    for (let i = 0; i < len; i++) {
+      const tt = i / sr; let v = 0;
+      for (const [m, a, d] of H) v += a * Math.exp(-tt * d) * Math.sin(2 * Math.PI * freq * m * tt);
+      buf[s0 + i] += v * Math.min(1, tt / .004);
+    }
+  }
+  let peak = 0; for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(buf[i]));
+  const ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab);
+  const str = (o, x) => [...x].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); str(8, "WAVE"); str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, buf[i] / (peak || 1) * .8 * 32767, true);
+  return URL.createObjectURL(new Blob([ab], {type: "audio/wav"}));
+}
+let bgm = null, bgmOn = false;
+function startMusic() {   // 클릭 안에서 불러야 소리가 나요
+  try {
+    if (!bgm) { bgm = new Audio(marchUrl()); bgm.loop = true; }
+    bgmOn = true;
+    const pr = bgm.play(); if (pr && pr.catch) pr.catch(() => { bgmOn = false; renderMusicBtn(); });
+  } catch (e) { bgmOn = false; }
+  renderMusicBtn();
+}
+function stopMusic() { bgmOn = false; if (bgm) bgm.pause(); renderMusicBtn(); }
+function renderMusicBtn() { const b = $("#musicBtn"); b.hidden = !done.piano; b.textContent = bgmOn ? "♪ 끄기" : "♪ 켜기"; b.setAttribute("aria-label", bgmOn ? "음악 끄기" : "음악 켜기"); b.setAttribute("aria-pressed", bgmOn); }
+$("#musicBtn").onclick = () => bgmOn ? stopMusic() : startMusic();
+setInterval(() => {
+  if (!bgm || bgm.paused || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const svg = $("#scene svg"); if (!svg) return;
+  const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+  t.setAttribute("x", (4 + Math.random() * 14).toFixed(1)); t.setAttribute("y", "50"); t.setAttribute("class", "snote");
+  t.textContent = ["♪", "♫", "♪", "♥"][Math.floor(Math.random() * 4)];
+  svg.appendChild(t); setTimeout(() => t.remove(), 2200);
+}, 450);
+
+/* 꽃가루: 인형을 뽑으면 첫 화면 교회 그림 위로 계속 내려요 */
+let confOn = false;
+function sceneConfetti() {
+  if (confOn) return; confOn = true;
+  const sc = $("#scene"), cv = document.createElement("canvas"); cv.className = "sconf"; sc.appendChild(cv);
+  const g = cv.getContext("2d"), cols = ["#f7b6c8", "#ffffff", "#f3d36b", "#ffd9e2", "#c9e7c4", "#e88aa6", "#bfe0ff"];
+  let W = 0, H = 0;
+  const size = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = sc.clientWidth; H = sc.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); const ro = new ResizeObserver(size); ro.observe(sc);
+  const mk = top => ({x: Math.random() * W, y: top ? -10 - Math.random() * H : Math.random() * H, vy: .5 + Math.random() * .9, sw: Math.random() * 6.28, ss: .015 + Math.random() * .03, r: Math.random() * 6.28, vr: (Math.random() - .5) * .08, w: 5 + Math.random() * 5, h: 3 + Math.random() * 3, c: cols[Math.floor(Math.random() * cols.length)], petal: Math.random() < .6});
+  const ps = Array.from({length: 55}, () => mk(false));
+  const paint = () => {
+    g.clearRect(0, 0, W, H);
+    ps.forEach(p => { g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.globalAlpha = .92;
+      if (p.petal) { g.beginPath(); g.ellipse(0, 0, p.w / 2, p.h / 2, 0, 0, 6.28); g.fill(); } else g.fillRect(-p.w / 2, -p.h / 4, p.w, p.h / 2);
+      g.restore(); });
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { paint(); return; }
+  const frame = () => {
+    ps.forEach((p, i) => { p.sw += p.ss; p.x += Math.sin(p.sw) * .5; p.y += p.vy; p.r += p.vr; if (p.y > H + 10) ps[i] = mk(true); });
+    paint(); requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 2. claw machine ---------- */
+function clawGame(t) {
+  openSheet(t.title, `<p class="hint">◀ ▶ 를 꾹 눌러 집게를 옮기고, '뽑기!'로 내려요. 헬로키티를 정확히 노려야 해요.</p>
+  <div class="claw"><svg id="cm" viewBox="0 0 100 92" shape-rendering="crispEdges"></svg></div>
+  <p class="result" id="res">헬로키티를 찾아보세요!</p>
+  <div class="row3"><button class="btn lite" id="cl" aria-label="왼쪽">◀</button><button class="btn" id="go">뽑기!</button><button class="btn lite" id="cr" aria-label="오른쪽">▶</button></div>`);
+  const KINDS = [KITTY, BEAR, BUNNY];
+  let dolls, cx = 55, cy = 10, dir = 0, st = "idle", held = null, open = 1, timer = 0, slip = false, raf = 0, last = performance.now(), won = false;
+  const layout = () => {
+    const kitty = Math.floor(Math.random() * 5);
+    dolls = [30, 44, 58, 72, 86].map((x, i) => ({x: x + Math.round(Math.random() * 2 - 1), y: 66, kind: i === kitty ? 0 : 1 + Math.floor(Math.random() * 2)}));
+  };
+  layout();
+  const draw = () => {
+    let s = `<rect width="100" height="92" fill="#fde6ee"/><rect x="0" y="0" width="100" height="6" fill="#e05a86"/>`;
+    for (let x = 4; x < 100; x += 8) s += `<rect x="${x}" y="1.5" width="3" height="3" fill="${x % 16 === 4 ? "#fff6a8" : "#ffffff"}"/>`;
+    s += `<rect x="0" y="80" width="100" height="12" fill="#e05a86"/><rect x="2" y="66" width="18" height="14" fill="#2a2035"/><rect x="2" y="64" width="18" height="2" fill="#c94472"/><rect x="5" y="84" width="12" height="4" fill="#2a2035"/>`;
+    s += `<rect x="0" y="9" width="100" height="1" fill="#c94472"/>`;
+    dolls.forEach(d => { if (d !== held) s += sprite(KINDS[d.kind], d.x - 6, d.y + 1); });
+    if (held) s += sprite(KINDS[held.kind], cx - 6, held.y + 1);
+    const prong = 3 + 3 * open;
+    s += `<rect x="${cx - .5}" y="10" width="1" height="${cy - 10}" fill="#6c6276"/><rect x="${cx - 4}" y="${cy}" width="8" height="3" fill="#8a8094"/><rect x="${cx - 3}" y="${cy - 2}" width="6" height="2" fill="#5a5560"/>`;
+    s += `<rect x="${cx - prong - 1}" y="${cy + 3}" width="1.5" height="6" fill="#5a5560"/><rect x="${cx + prong - .5}" y="${cy + 3}" width="1.5" height="6" fill="#5a5560"/><rect x="${cx - prong - 1}" y="${cy + 8}" width="${2 - open}" height="1.5" fill="#5a5560"/><rect x="${cx + prong - .5 - (1 - open)}" y="${cy + 8}" width="${2 - open}" height="1.5" fill="#5a5560"/>`;
+    s += `<rect x="0" y="6" width="2" height="74" fill="rgba(255,255,255,.6)"/><rect x="98" y="6" width="2" height="74" fill="rgba(255,255,255,.6)"/>`;
+    $("#cm").innerHTML = s;
+  };
+  const step = ts => {
+    const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+    if (st === "idle") cx = Math.max(12, Math.min(90, cx + dir * 28 * dt));
+    else if (st === "down") { cy += 40 * dt; if (cy >= 58) { cy = 58; st = "close"; timer = .45; } }
+    else if (st === "close") {
+      open = Math.max(0, open - dt * 2.4); timer -= dt;
+      if (timer <= 0) {
+        const near = dolls.map(d => ({d, off: Math.abs(d.x - cx)})).sort((a, b) => a.off - b.off)[0];
+        if (near && near.off <= 4.2) { held = near.d; slip = near.off > 2.6 && Math.random() < .6; }
+        else setRes("허공을 집었어요! 인형 바로 위를 노려요.", "no");
+        st = "up";
+      }
+    }
+    else if (st === "up") {
+      cy -= 32 * dt; if (held) held.y = cy + 6;
+      if (held && slip && cy < 34) { held.y = 66; held = null; slip = false; setRes("앗, 미끄러졌어요! 조금 더 가운데를 노려 봐요.", "no"); }
+      if (cy <= 10) { cy = 10; st = held ? "home" : "reset"; timer = .8; }
+    }
+    else if (st === "home") { cx -= 50 * dt; if (cx <= 11) { cx = 11; st = "drop"; } }
+    else if (st === "drop") {
+      open = Math.min(1, open + dt * 3); held.y += 60 * dt;
+      if (held.y > 72) {
+        const k = held.kind; dolls = dolls.filter(d => d !== held); held = null;
+        if (k === 0) { won = true; award("claw"); setRes("헬로키티 뽑기 성공! 첫 화면에 꽃가루가 내려요!", "ok"); sceneConfetti(); }
+        else setRes(k === 1 ? "곰돌이가 나왔어요! 키티는 아직 안에 있어요." : "토끼가 나왔어요! 키티는 아직 안에 있어요.", "no");
+        st = "reset"; timer = .8;
+      }
+    }
+    else if (st === "reset") {
+      open = Math.min(1, open + dt * 3); timer -= dt;
+      if (timer <= 0) { if (!won && dolls.length < 3) layout(); st = "idle"; $("#go").textContent = won ? "또 뽑기" : "뽑기!"; }
+    }
+    draw(); raf = requestAnimationFrame(step);
+  };
+  const hold = (id, d) => {
+    const b = $(id), on = e => { e.preventDefault(); dir = d; b.classList.add("down"); }, off = () => { if (dir === d) dir = 0; b.classList.remove("down"); };
+    b.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, off));
+    b.addEventListener("contextmenu", e => e.preventDefault());
+  };
+  hold("#cl", -1); hold("#cr", 1);
+  const go = () => { if (st !== "idle") return; if (won) { won = false; layout(); } st = "down"; dir = 0; setRes("내려가는 중…"); };
+  $("#go").onclick = go;
+  const kd = e => { if (e.key === "ArrowLeft") dir = -1; else if (e.key === "ArrowRight") dir = 1; else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); go(); } };
+  const ku = e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") dir = 0; };
+  document.addEventListener("keydown", kd); document.addEventListener("keyup", ku);
+  raf = requestAnimationFrame(step);
+  cleanup = () => { cancelAnimationFrame(raf); document.removeEventListener("keydown", kd); document.removeEventListener("keyup", ku); };
+}
+
+/* ---------- 3. note (구글 시트에 저장) ---------- */
+const NOTE_COLORS = ["#f6e58d", "#ffbfb3", "#bfe6cf", "#c9d9f5", "#f3d3ef"];
+const SHEET_URL = (CONFIG.sheetUrl || "").trim();
+let myNote = null, allNotes = [], me = null;
+try { me = JSON.parse(localStorage.getItem("wed-note-me") || "null"); } catch (e) {}
+try { myNote = JSON.parse(localStorage.getItem("wed-note-mine") || "null"); } catch (e) {}
+const randHex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, "0")).join("");
+function noteGame(t) {
+  const cur = myNote || {name: "", msg: "", color: NOTE_COLORS[0]};
+  let color = NOTE_COLORS.includes(cur.color) ? cur.color : NOTE_COLORS[0];
+  openSheet(t.title, `<form id="nf"><label for="nName">이름</label><input id="nName" maxlength="20" required value="${esc(cur.name)}" placeholder="예: 대학 동기 민수"><label for="nMsg">축하 메시지</label><textarea id="nMsg" maxlength="300" required placeholder="두 사람에게 하고 싶은 말">${esc(cur.msg)}</textarea><label>쪽지 색</label><div class="colors" id="cols">${NOTE_COLORS.map(c => `<button type="button" data-c="${c}" style="background:${c}" aria-label="쪽지 색" aria-pressed="${c === color}"></button>`).join("")}</div><button class="btn" type="submit" id="nSend">${myNote ? "쪽지 고쳐 붙이기" : "벽에 붙이기"}</button><p class="result" id="res"></p></form>`);
+  document.querySelectorAll("#cols button").forEach(b => b.onclick = () => { color = b.dataset.c; document.querySelectorAll("#cols button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  let busy = false;
+  $("#nf").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (busy) return;
+    const name = $("#nName").value.trim(), msg = $("#nMsg").value.trim();
+    if (!name || !msg) { setRes("이름과 메시지를 모두 적어 주세요.", "no"); return; }
+    busy = true; $("#nSend").textContent = "붙이는 중…";
+    try {
+      if (!SHEET_URL) throw new Error("no_sheet");
+      if (!me) { me = {id: randHex(12), token: randHex(16)}; try { localStorage.setItem("wed-note-me", JSON.stringify(me)); } catch (er) {} }
+      const r = await fetch(SHEET_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({id: me.id, token: me.token, name, msg, color})});
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "fail");
+      myNote = {name, msg, color}; try { localStorage.setItem("wed-note-mine", JSON.stringify(myNote)); } catch (er) {}
+      const i = allNotes.findIndex(n => n.id === me.id), mine = {id: me.id, name, msg, color, t: Date.now()};
+      if (i >= 0) allNotes.splice(i, 1); allNotes.unshift(mine); renderNotes();
+      award("note"); setRes("벽에 붙였어요! ♥", "ok"); $("#nSend").textContent = "쪽지 고쳐 붙이기";
+    } catch (err) {
+      award("note");
+      setRes(SHEET_URL ? "쪽지를 붙이지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요." : "축하의 벽이 아직 연결되지 않았어요. 완료로 체크해 둘게요!", "no");
+      $("#nSend").textContent = "다시 시도";
+    }
+    busy = false;
+  });
+}
+function renderNotes() {
+  $("#notes").innerHTML = allNotes.length ? allNotes.map(n => `<div class="note" style="background:${NOTE_COLORS.includes(n.color) ? n.color : NOTE_COLORS[0]}">${esc(n.msg)}<span class="who">- ${esc(n.name)}</span></div>`).join("") : `<div class="empty">아직 쪽지가 없어요. 첫 번째로 붙여 주세요!</div>`;
+}
+let loading = false;
+async function loadNotes() {
+  if (!SHEET_URL) { $("#wallStatus").textContent = "축하의 벽이 아직 연결되지 않았어요."; return; }
+  if (loading) return; loading = true;
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+    const r = await fetch(SHEET_URL + (SHEET_URL.includes("?") ? "&" : "?") + "t=" + Date.now(), {signal: ctl.signal});
+    clearTimeout(tm);
+    const j = await r.json();
+    if (!j.ok || !Array.isArray(j.notes)) throw new Error("bad");
+    allNotes = j.notes.filter(n => n && n.msg);
+    renderNotes();
+    $("#wallStatus").textContent = `쪽지 ${allNotes.length}장`;
+  } catch (e) { $("#wallStatus").textContent = allNotes.length ? "새 쪽지를 불러오지 못했어요. 잠시 후 다시 불러올게요." : "쪽지를 불러오지 못했어요. 잠시 후 다시 들어와 주세요."; }
+  loading = false;
+}
+function startDb() {
+  renderNotes(); loadNotes();
+  setInterval(() => { if (!document.hidden) loadNotes(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadNotes(); });
+}
+
+/* letter */
+function openLetter() {
+  openSheet("✉ 두 사람에게", `<div class="letter">${esc(CONFIG.letter)}${CONFIG.letterFrom ? `<span class="sign">— ${esc(CONFIG.letterFrom)}</span>` : ""}</div><p class="hint" style="margin-top:14px">아래 '축하의 벽'에서 다른 하객들의 쪽지도 읽어 보세요.</p>`);
+}
+
+drawScene(); renderHome(); renderMusicBtn(); if (done.claw) sceneConfetti(); startDb();
+}
+</script>
+</body>
+</html>
