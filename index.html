@@ -430,15 +430,19 @@ function sceneConfetti() {
 
 /* ---------- 2. claw machine ---------- */
 function clawGame(t) {
-  openSheet(t.title, `<p class="hint">◀ ▶ 를 꾹 눌러 집게를 옮기고, '뽑기!'로 내려요. 헬로키티를 정확히 노려야 해요.</p>
+  openSheet(t.title, `<p class="hint" style="word-break:keep-all">◀ ▶ 로 집게를 옮기고 '뽑기!'를 눌러요. 키티 한가운데를 노려야 해요. 옆을 집으면 올라가다 떨어져요!</p>
   <div class="claw"><svg id="cm" viewBox="0 0 100 92" shape-rendering="crispEdges"></svg></div>
   <p class="result" id="res">헬로키티를 찾아보세요!</p>
   <div class="row3"><button class="btn lite" id="cl" aria-label="왼쪽">◀</button><button class="btn" id="go">뽑기!</button><button class="btn lite" id="cr" aria-label="오른쪽">▶</button></div>`);
   const KINDS = [KITTY, BEAR, BUNNY];
-  let dolls, cx = 55, cy = 10, dir = 0, st = "idle", held = null, open = 1, timer = 0, slip = false, raf = 0, last = performance.now(), won = false;
+  let dolls, cx = 55, cy = 10, dir = 0, st = "idle", held = null, hoff = 0, open = 1, timer = 0, slip = false, slipAt = 0, raf = 0, last = performance.now(), won = false;
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // 뒷줄: 장식용으로 쌓여 있는 인형 (키티 포함)
+  const pile = shuffle([0, 0, 0, 1, 2, 1, 2]).map((kind, i) => ({x: 30 + i * 10, kind}));
   const layout = () => {
-    const kitty = Math.floor(Math.random() * 5);
-    dolls = [30, 44, 58, 72, 86].map((x, i) => ({x: x + Math.round(Math.random() * 2 - 1), y: 66, kind: i === kitty ? 0 : 1 + Math.floor(Math.random() * 2)}));
+    // 앞줄: 뽑을 수 있는 인형 6개 중 키티 3개
+    const kinds = shuffle([0, 0, 0, 1 + Math.floor(Math.random() * 2), 1, 2]);
+    dolls = [27, 39, 51, 63, 75, 87].map((x, i) => ({x, y: 66, kind: kinds[i]}));
   };
   layout();
   const draw = () => {
@@ -446,8 +450,10 @@ function clawGame(t) {
     for (let x = 4; x < 100; x += 8) s += `<rect x="${x}" y="1.5" width="3" height="3" fill="${x % 16 === 4 ? "#fff6a8" : "#ffffff"}"/>`;
     s += `<rect x="0" y="80" width="100" height="12" fill="#e05a86"/><rect x="2" y="66" width="18" height="14" fill="#2a2035"/><rect x="2" y="64" width="18" height="2" fill="#c94472"/><rect x="5" y="84" width="12" height="4" fill="#2a2035"/>`;
     s += `<rect x="0" y="9" width="100" height="1" fill="#c94472"/>`;
-    dolls.forEach(d => { if (d !== held) s += sprite(KINDS[d.kind], d.x - 6, d.y + 1); });
-    if (held) s += sprite(KINDS[held.kind], cx - 6, held.y + 1);
+    pile.forEach(d => s += sprite(KINDS[d.kind], d.x - 6, 59));
+    s += `<rect x="22" y="59" width="78" height="21" fill="rgba(253,230,238,.35)"/>`;
+    dolls.forEach(d => { if (d !== held) s += sprite(KINDS[d.kind], Math.round((d.rx ?? d.x) - 6), Math.round(d.y) + 1); });
+    if (held) { const wob = slip ? Math.round(Math.sin(performance.now() / 45)) * .5 : 0; s += sprite(KINDS[held.kind], cx + hoff - 6 + wob, held.y + 1); }
     const prong = 3 + 3 * open;
     s += `<rect x="${cx - .5}" y="10" width="1" height="${cy - 10}" fill="#6c6276"/><rect x="${cx - 4}" y="${cy}" width="8" height="3" fill="#8a8094"/><rect x="${cx - 3}" y="${cy - 2}" width="6" height="2" fill="#5a5560"/>`;
     s += `<rect x="${cx - prong - 1}" y="${cy + 3}" width="1.5" height="6" fill="#5a5560"/><rect x="${cx + prong - .5}" y="${cy + 3}" width="1.5" height="6" fill="#5a5560"/><rect x="${cx - prong - 1}" y="${cy + 8}" width="${2 - open}" height="1.5" fill="#5a5560"/><rect x="${cx + prong - .5 - (1 - open)}" y="${cy + 8}" width="${2 - open}" height="1.5" fill="#5a5560"/>`;
@@ -456,20 +462,29 @@ function clawGame(t) {
   };
   const step = ts => {
     const dt = Math.min(.05, (ts - last) / 1000); last = ts;
+    dolls.forEach(d => { // 미끄러진 인형이 떨어지는 중
+      if (!d.fall) return;
+      d.vy += 260 * dt; d.y += d.vy * dt; d.rx += (d.x - d.rx) * Math.min(1, dt * 8);
+      if (d.y >= 66) { d.y = 66; d.rx = d.x; d.fall = false; }
+    });
     if (st === "idle") cx = Math.max(12, Math.min(90, cx + dir * 28 * dt));
     else if (st === "down") { cy += 40 * dt; if (cy >= 58) { cy = 58; st = "close"; timer = .45; } }
     else if (st === "close") {
       open = Math.max(0, open - dt * 2.4); timer -= dt;
       if (timer <= 0) {
         const near = dolls.map(d => ({d, off: Math.abs(d.x - cx)})).sort((a, b) => a.off - b.off)[0];
-        if (near && near.off <= 4.2) { held = near.d; slip = near.off > 2.6 && Math.random() < .6; }
+        if (near && near.off <= 4.2) {
+          held = near.d; hoff = held.x - cx;
+          slip = near.off > 1.8; // 가운데에서 벗어나게 집으면 올라가다 떨어짐
+          slipAt = 26 + Math.random() * 16;
+        }
         else setRes("허공을 집었어요! 인형 바로 위를 노려요.", "no");
         st = "up";
       }
     }
     else if (st === "up") {
       cy -= 32 * dt; if (held) held.y = cy + 6;
-      if (held && slip && cy < 34) { held.y = 66; held = null; slip = false; setRes("앗, 미끄러졌어요! 조금 더 가운데를 노려 봐요.", "no"); }
+      if (held && slip && cy < slipAt) { Object.assign(held, {fall: true, vy: 0, rx: cx + hoff}); held = null; slip = false; open = .6; setRes("앗, 옆을 집어서 떨어졌어요! 인형 한가운데를 노려 봐요.", "no"); }
       if (cy <= 10) { cy = 10; st = held ? "home" : "reset"; timer = .8; }
     }
     else if (st === "home") { cx -= 50 * dt; if (cx <= 11) { cx = 11; st = "drop"; } }
@@ -484,7 +499,7 @@ function clawGame(t) {
     }
     else if (st === "reset") {
       open = Math.min(1, open + dt * 3); timer -= dt;
-      if (timer <= 0) { if (!won && dolls.length < 3) layout(); st = "idle"; $("#go").textContent = won ? "또 뽑기" : "뽑기!"; }
+      if (timer <= 0) { if (!won && !dolls.some(d => d.kind === 0)) layout(); st = "idle"; $("#go").textContent = won ? "또 뽑기" : "뽑기!"; }
     }
     draw(); raf = requestAnimationFrame(step);
   };
